@@ -1,5 +1,5 @@
-import { createReadStream } from 'node:fs';
-import { createInterface } from 'node:readline';
+const { createReadStream } = require('node:fs');
+const { createInterface } = require('node:readline');
 
 const BRACKETS = { '(': ')', '[': ']', '{': '}' };
 const OPEN = new Set(Object.keys(BRACKETS));
@@ -22,10 +22,20 @@ function checkLine(line) {
 }
 
 async function main() {
-  const inputPath = process.argv[2] || '/dev/stdin';
-  const rl = createInterface({ input: inputPath === '/dev/stdin' ? process.stdin : createReadStream(inputPath) });
-  for await (const line of rl) {
-    console.log(checkLine(line) ? 'true' : 'false');
+  const inputPath = process.argv[2];
+  let rl;
+  if (inputPath) {
+    rl = createInterface({ input: createReadStream(inputPath) });
+  } else {
+    rl = createInterface({ input: process.stdin });
+  }
+  try {
+    for await (const line of rl) {
+      console.log(checkLine(line) ? 'true' : 'false');
+    }
+  } catch (e) {
+    console.error('Error:', e.message);
+    process.exit(1);
   }
 }
 main();

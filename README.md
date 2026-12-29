@@ -8,8 +8,8 @@ Solution for the [make.fun competition](https://make.fun/c/u-hazel-marten-61-889
 
 ## What it does
 
-Reads a UTF-8 text file and outputs one verdict per line:
-- `true` when brackets on the line are balanced
+Reads a UTF-8 text file (or stdin) and outputs one verdict per line:
+- `true` when every bracket on the line is balanced
 - `false` otherwise
 
 Counts only `() [] {}`; ignores all other characters.
@@ -18,6 +18,7 @@ Counts only `() [] {}`; ignores all other characters.
 
 ```bash
 node solve.js input.txt
+# or: echo "text" | node solve.js
 ```
 
 ## License
