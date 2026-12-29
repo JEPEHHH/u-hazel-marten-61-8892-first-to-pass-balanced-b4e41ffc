@@ -1,5 +1,7 @@
 # First to pass: balanced brackets checker
 
+[![u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc.svg)](https://make.fun/c/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc)
+
 Solution for the [make.fun competition](https://make.fun/c/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc).
 
 ## What it does
