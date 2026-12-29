@@ -25,7 +25,7 @@ async function main() {
   const inputPath = process.argv[2] || '/dev/stdin';
   const rl = createInterface({ input: inputPath === '/dev/stdin' ? process.stdin : createReadStream(inputPath) });
   for await (const line of rl) {
-    console.log(checkLine(line) ? 'pass' : 'fail');
+    console.log(checkLine(line) ? 'true' : 'false');
   }
 }
 main();
