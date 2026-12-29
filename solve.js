@@ -23,12 +23,9 @@ function checkLine(line) {
 
 async function main() {
   const inputPath = process.argv[2];
-  let rl;
-  if (inputPath) {
-    rl = createInterface({ input: createReadStream(inputPath) });
-  } else {
-    rl = createInterface({ input: process.stdin });
-  }
+  const rl = inputPath
+    ? createInterface({ input: createReadStream(inputPath) })
+    : createInterface({ input: process.stdin });
   try {
     for await (const line of rl) {
       console.log(checkLine(line) ? 'true' : 'false');
